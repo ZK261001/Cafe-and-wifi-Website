@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="px-4 py-5 my-5 text-center">
+    <h1 class="display-5 fw-bold">☕ Cafe Finder </h1>
+    <h2 class="display-6 fw-bold">Your Next Coffee Spot</h2>
+    <div class="col-lg-6 mx-auto">
+      <p class="lead mb-4 " align="justify">Cafe Finder is a simple and friendly website that helps you explore the best cafes offering free Wi-Fi and quality coffee. You can browse existing cafes, view their locations on the map, and even add your own favorite spots. Perfect for coffee lovers and remote workers looking for cozy places to work or relax.</p>
+    </div>
+  </div>
+<h2 class="mb-4">All Cafes</h2>
+
+<div class="row">
+  {% for cafe in cafes %}
+  <div class="col-md-4 mb-3">
+    <div class="card h-100 shadow-sm">
+      <img src="{{ cafe.img_url }}" class="card-img-top" alt="{{ cafe.name }}">
+      <div class="card-body">
+        <h5 class="card-title">{{ cafe.name }}</h5>
+        <p class="card-text">{{ cafe.location }}</p>
+        <p>☕ Price: {{ cafe.coffee_price }}</p>
+        <p>💻 WiFi: {{ 'Yes' if cafe.has_wifi else 'No' }}</p>
+        <a href="{{ cafe.map_url }}" target="_blank" class="btn btn-sm btn-primary">View on Map</a>
+        <a href="{{ url_for('delete_cafe', cafe_id=cafe.id) }}" class="btn btn-sm btn-danger">Delete</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
+
